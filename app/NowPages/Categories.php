@@ -455,6 +455,11 @@ class Categories implements Singleton_Interface {
 	public function save_term_meta( mixed $term_id ): void {
 		$term_id = absint( $term_id );
 
+		// bail if no valid ID is given.
+		if ( 0 === $term_id ) {
+			return;
+		}
+
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- core taxonomy form nonce.
 		if ( isset( $_POST['threadi_now_pages_sentence_template'] ) ) {
 			// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized

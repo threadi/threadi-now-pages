@@ -439,6 +439,11 @@ class Sources extends Post_Type_Base {
 	public function save_post( mixed $post_id, WP_Post $post, mixed $update ): void {
 		$post_id = absint( $post_id );
 
+		// bail if no valid ID is given.
+		if ( 0 === $post_id ) {
+			return;
+		}
+
 		// bail on autosave and revisions.
 		if ( wp_is_post_autosave( $post_id ) || wp_is_post_revision( $post_id ) ) {
 			return;
@@ -639,6 +644,11 @@ class Sources extends Post_Type_Base {
 	 * @return void
 	 */
 	private function save_default_config( Provider_Interface $provider_obj, int $post_id ): void {
+		// bail if no valid ID is given.
+		if ( $post_id <= 0 ) {
+			return;
+		}
+
 		foreach ( $provider_obj->get_config_fields() as $name => $field ) {
 			// bail if the field definition is unusable.
 			if ( ! is_array( $field ) || empty( $field['type'] ) || empty( $field['label'] ) ) {
@@ -922,7 +932,7 @@ class Sources extends Post_Type_Base {
 		$post_config = get_post_meta( $post_id );
 
 		// bail if no configuration could be loaded.
-		if ( empty( $post_config ) || ! is_array( $post_config ) ) {
+		if ( ! is_array( $post_config ) || empty( $post_config ) ) {
 			return null;
 		}
 
@@ -938,7 +948,7 @@ class Sources extends Post_Type_Base {
 			$value = $post_config[ $slug ][0];
 
 			// get_post_meta() without a key does not unserialize.
-			if ( is_string( $value ) && is_serialized( $value ) ) {
+			if ( is_serialized( $value ) ) {
 				// this configuration holds only scalars and arrays: never unserialize anything which could contain an object.
 				if ( 1 === preg_match( '/(?:^|[;{}])[OCE]:\d+:"/', $value ) ) {
 					continue;

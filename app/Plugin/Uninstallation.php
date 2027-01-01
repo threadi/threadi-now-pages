@@ -127,7 +127,7 @@ class Uninstallation {
 				)
 			);
 
-			foreach ( $results->posts as $post_id ) {
+			foreach ( $results->posts ?? array() as $post_id ) {
 				$post_id = absint( $post_id );
 
 				if ( ! wp_delete_post( $post_id, true ) ) {
@@ -383,8 +383,15 @@ class Uninstallation {
 			)
 		);
 		foreach ( $user_ids as $user_id ) {
+			$user_id = absint( $user_id );
+
+			// bail if no valid ID is given.
+			if ( 0 === $user_id ) {
+				continue;
+			}
+
 			foreach ( $keys as $meta_key ) {
-				delete_user_meta( absint( $user_id ), $meta_key );
+				delete_user_meta( $user_id, $meta_key );
 			}
 		}
 	}

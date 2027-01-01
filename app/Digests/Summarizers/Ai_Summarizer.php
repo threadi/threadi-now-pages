@@ -401,6 +401,11 @@ class Ai_Summarizer implements Summarizer_Interface {
 	 * @return void
 	 */
 	private function remember_cache_key( int $post_id, string $cache_key ): void {
+		// bail if no valid ID is given.
+		if ( $post_id <= 0 ) {
+			return;
+		}
+
 		$known_keys = self::get_cache_keys( $post_id );
 
 		// bail if the key is already known.

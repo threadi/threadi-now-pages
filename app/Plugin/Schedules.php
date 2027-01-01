@@ -407,7 +407,7 @@ class Schedules {
 			// check each entry.
 			foreach ( $events as $event_name => $event_settings ) {
 				// bail if this is not our own event (numeric hook names of other plugins are array keys of type int).
-				if ( ! is_string( $event_name ) || ! str_contains( $event_name, 'threadi_now_pages_' ) ) {
+				if ( ! str_contains( (string) $event_name, 'threadi_now_pages_' ) ) {
 					continue;
 				}
 

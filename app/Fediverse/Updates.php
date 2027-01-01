@@ -157,7 +157,7 @@ class Updates extends Post_Type_Base {
 		$slug = strtolower( $this->get_slug() );
 
 		// bail if no slug is set.
-		if ( '' === $slug ) {
+		if ( empty( $slug ) ) {
 			return;
 		}
 

@@ -415,7 +415,7 @@ class ConfirmationTest extends NowPagesTestCase {
 
 		$this->assertSame( 200, $page['code'] );
 		$this->assertStringContainsString( 'Went to the gym', $page['message'] );
-		$this->assertStringContainsString( '<form method="post"', $page['message'] );
+		$this->assertSame( array( 'post' ), array_column( self::get_tag_attributes( $page['message'], 'form' ), 'method' ) );
 		$this->assertStringContainsString( 'Confirm this entry', $page['message'] );
 		$this->assertSame( Confirmation::STATUS, get_post_status( $entry_id ) );
 
