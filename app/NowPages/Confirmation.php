@@ -148,7 +148,7 @@ class Confirmation implements Singleton_Interface {
 	 */
 	public function confirm( int $entry_id ): bool {
 		// bail if this entry does not wait.
-		if ( ! $this->is_waiting( $entry_id ) ) {
+		if ( $entry_id <= 0 || ! $this->is_waiting( $entry_id ) ) {
 			return false;
 		}
 
@@ -192,7 +192,7 @@ class Confirmation implements Singleton_Interface {
 	 */
 	public function discard( int $entry_id ): bool {
 		// bail if this entry does not wait.
-		if ( ! $this->is_waiting( $entry_id ) ) {
+		if ( $entry_id <= 0 || ! $this->is_waiting( $entry_id ) ) {
 			return false;
 		}
 

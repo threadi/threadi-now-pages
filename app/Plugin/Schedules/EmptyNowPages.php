@@ -166,8 +166,8 @@ class EmptyNowPages extends Schedules_Base {
 			$users = ( new WP_User_Query( $query ) )->get_results();
 
 			foreach ( $users as $user ) {
-				// bail if this is not a user object.
-				if ( ! $user instanceof WP_User ) {
+				// bail if this is not a valid user object.
+				if ( ! $user instanceof WP_User || $user->ID <= 0 ) {
 					continue;
 				}
 

@@ -86,7 +86,7 @@ abstract class Post_Type_Base implements Singleton_Interface {
 		$slug = $this->get_slug();
 
 		// bail if no slug is set, register_post_type() requires a non-empty, lowercase slug.
-		if ( '' === $slug ) {
+		if ( empty( $slug ) ) {
 			return;
 		}
 

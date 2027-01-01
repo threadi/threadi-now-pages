@@ -135,7 +135,7 @@
 	<!-- generate documentation -->
 	<target name="generate-documentation" depends="composer-install">
 		<exec dir="${src.dir}" failonerror="false" executable="vendor/bin/wp-documentor">
-			<arg line="parse app --format=markdown --output=docs/hooks.md --prefix=threadi_now_pages --exclude=Crypt.php --exclude=Transients.php"/>
+			<arg line="parse app --format=markdown --output=docs/hooks.md --prefix=threadi_now_pages --exclude=Dependencies"/>
 		</exec>
 	</target>
 

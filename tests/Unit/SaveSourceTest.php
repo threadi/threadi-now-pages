@@ -397,7 +397,9 @@ class SaveSourceTest extends NowPagesTestCase {
 		Sources::get_instance()->show_provider_settings( get_post( $this->source_id ) );
 		$html = (string) ob_get_clean();
 
-		$this->assertStringContainsString( 'name="stub_limit" value="0"', $html );
+		$values = array_column( self::get_tag_attributes( $html, 'input' ), 'value', 'name' );
+		$this->assertArrayHasKey( 'stub_limit', $values );
+		$this->assertSame( '0', $values['stub_limit'] );
 	}
 
 	/**
@@ -412,6 +414,8 @@ class SaveSourceTest extends NowPagesTestCase {
 		Sources::get_instance()->show_provider_settings( get_post( $this->source_id ) );
 		$html = (string) ob_get_clean();
 
-		$this->assertStringContainsString( 'name="stub_limit" value="5"', $html );
+		$values = array_column( self::get_tag_attributes( $html, 'input' ), 'value', 'name' );
+		$this->assertArrayHasKey( 'stub_limit', $values );
+		$this->assertSame( '5', $values['stub_limit'] );
 	}
 }

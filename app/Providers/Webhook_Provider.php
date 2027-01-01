@@ -290,7 +290,7 @@ class Webhook_Provider extends Provider_Base {
 	public function check_for_duplicates( Provider_Interface $provider_obj, int $duplicate, int $post_id ): void {
 		// a duplicate webhook slug is a real conflict: incoming entries would
 		// be routed to an arbitrary one of the two sources.
-		if ( $duplicate > 0 && 'webhook' === $provider_obj->get_slug() ) {
+		if ( $post_id > 0 && $duplicate > 0 && 'webhook' === $provider_obj->get_slug() ) {
 			delete_post_meta( $post_id, 'webhook_slug' );
 		}
 	}

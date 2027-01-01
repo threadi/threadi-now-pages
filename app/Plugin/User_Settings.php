@@ -228,6 +228,11 @@ class User_Settings {
 	public function save_fields( mixed $user_id ): void {
 		$user_id = absint( $user_id );
 
+		// bail if no valid ID is given.
+		if ( 0 === $user_id ) {
+			return;
+		}
+
 		// bail if capability is missing.
 		if ( ! current_user_can( 'edit_user', $user_id ) ) {
 			return;

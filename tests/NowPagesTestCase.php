@@ -9,6 +9,7 @@ namespace ThreadiNowPages\Tests;
 
 use ThreadiNowPages\Digests\Digest_Builder;
 use WP_Error;
+use WP_HTML_Tag_Processor;
 use WP_UnitTestCase;
 
 /**
@@ -302,6 +303,34 @@ abstract class NowPagesTestCase extends WP_UnitTestCase {
 			),
 			'cookies'  => array(),
 		);
+	}
+
+	/**
+	 * Return the attributes of all tags with the given name.
+	 *
+	 * Use this instead of comparing parts of the HTML code: the order of the
+	 * attributes and the notation of entities depend on the WordPress version,
+	 * e.g. wp_kses() sorts the attributes since WordPress 7.2. The returned
+	 * values are decoded.
+	 *
+	 * @param string $html     The HTML code.
+	 * @param string $tag_name The name of the tag.
+	 *
+	 * @return array<int,array<string,string|true|null>>
+	 */
+	protected static function get_tag_attributes( string $html, string $tag_name ): array {
+		$tags      = array();
+		$processor = new WP_HTML_Tag_Processor( $html );
+
+		while ( $processor->next_tag( $tag_name ) ) {
+			$attributes = array();
+			foreach ( $processor->get_attribute_names_with_prefix( '' ) ?? array() as $name ) {
+				$attributes[ $name ] = $processor->get_attribute( $name );
+			}
+			$tags[] = $attributes;
+		}
+
+		return $tags;
 	}
 
 	/**

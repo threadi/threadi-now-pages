@@ -362,7 +362,7 @@ class SourceCategoryTest extends NowPagesTestCase {
 		Sources::get_instance()->show_provider_additional_settings( get_post( $this->source_id ) );
 		$html = (string) ob_get_clean();
 
-		$this->assertStringContainsString( 'edit-tags.php?taxonomy=' . Categories::TAXONOMY . '&amp;post_type=threadi_np_entry"', $html );
+		$this->assertContains( admin_url( 'edit-tags.php?taxonomy=' . Categories::TAXONOMY . '&post_type=threadi_np_entry' ), array_column( self::get_tag_attributes( $html, 'a' ), 'href' ) );
 		$this->assertStringContainsString( 'Manage the categories', $html );
 	}
 

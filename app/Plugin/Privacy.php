@@ -196,7 +196,7 @@ class Privacy {
 		$user = get_user_by( 'email', $email_address );
 
 		// bail if no user could be found.
-		if ( ! $user instanceof WP_User ) {
+		if ( ! $user instanceof WP_User || $user->ID <= 0 ) {
 			return $result;
 		}
 
